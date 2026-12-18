@@ -49,13 +49,17 @@ aside {
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 24px;
-  font-weight: 700;
+  font-family: Georgia, serif;
+  font-size: 23px;
+  font-weight: 400;
+  letter-spacing: 0.6px;
   color: #173e3a;
 }
-.brand-star {
-  color: #f5d69c;
-  font-size: 33px;
+.brand-angel {
+  width: 43px;
+  height: 34px;
+  flex-shrink: 0;
+  color: #215d56;
 }
 .beauty-hero {
   position: relative;
@@ -68,11 +72,26 @@ aside {
   padding: 34px 38px;
   border: 1px solid #cce8e2;
   border-radius: 22px;
-  background: linear-gradient(115deg, #d5f1eb, #e8f7f2 60%, #fffaf0);
+  background:
+    radial-gradient(ellipse at 75% 65%, #d2f0e2b3, transparent 62%),
+    repeating-linear-gradient(90deg, #fffdfa 0 24px, #e4f4ef 24px 48px);
 }
 .hero-copy {
   position: relative;
   z-index: 1;
+}
+.angel-label {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 5px 13px;
+  background: linear-gradient(100deg, #f8e9eb, #fff7f5, #efcfd6);
+  color: #825760;
+  border: 1px solid #e6c6ce;
+  border-radius: 2px;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  letter-spacing: 1px;
 }
 .hero-copy h1 {
   font-family: Georgia, serif;
@@ -111,6 +130,47 @@ aside {
   min-height: 240px;
   align-self: end;
 }
+.hero-wings {
+  position: absolute;
+  left: -20px;
+  top: -20px;
+  width: 340px;
+  height: 176px;
+  color: #fffefa;
+  filter: drop-shadow(0 1px 2px #4e8d7e35);
+  z-index: 1;
+}
+.angel-cloud {
+  position: absolute;
+  width: 122px;
+  height: 35px;
+  border-radius: 50%;
+  background: #ffffffc9;
+  box-shadow:
+    25px -18px 0 -3px #ffffffc9,
+    58px -6px 0 -2px #ffffffc9,
+    16px 5px 16px #68a99716;
+  z-index: 1;
+  pointer-events: none;
+}
+.cloud-left {
+  left: -40px;
+  bottom: 8px;
+  transform: scale(0.8);
+}
+.cloud-right {
+  right: -40px;
+  bottom: 65px;
+  transform: scale(0.7);
+  opacity: 0.8;
+}
+.hint-wings {
+  display: block;
+  width: 115px;
+  height: 65px;
+  color: #5e9f87;
+  margin-bottom: 15px;
+}
 .beauty-still-life::after {
   content: "";
   position: absolute;
@@ -134,7 +194,7 @@ aside {
   height: 200px;
   border-radius: 23px 23px 15px 15px;
   box-shadow:
-    inset 6px 0 15px #ffffff80,
+    inset 6px 0 15px #ffffffb0,
     inset -5px 0 10px #337b701c;
   color: #225e55;
   z-index: 2;
@@ -167,14 +227,26 @@ aside {
 .beauty-bottle.tiffany {
   left: 11%;
   transform: rotate(-8deg);
-  background: linear-gradient(90deg, #8bd9cd, #b9eee2, #70c6ba);
+  background: linear-gradient(
+    105deg,
+    #8bd9cd,
+    #e0f9f0 48%,
+    #b9eee2 63%,
+    #70c6ba
+  );
 }
 .beauty-bottle.cream {
   left: 47%;
   width: 91px;
   height: 165px;
   transform: rotate(9deg);
-  background: linear-gradient(90deg, #eeeae0, #fffdf5, #e5e0d3);
+  background: linear-gradient(
+    105deg,
+    #eeeae0,
+    #fffefa 48%,
+    #f6f7ee 63%,
+    #e5e0d3
+  );
   color: #6c7464;
 }
 .beauty-bottle.cream i {
@@ -186,10 +258,10 @@ aside {
   left: 26%;
   width: 110px;
   height: 70px;
-  border-top: 13px solid #4d9d90;
+  border-top: 13px solid #c29ca7;
   border-radius: 12px;
-  background: linear-gradient(90deg, #a5e0d2, #d2f3e7, #8ecfbe);
-  color: #2f6d60;
+  background: linear-gradient(105deg, #f1dce3, #fff6f5 50%, #ead1d9);
+  color: #805c69;
   display: grid;
   place-content: center;
   text-align: center;
@@ -340,7 +412,7 @@ h2 {
 .danger {
   display: inline-block;
   border: 0;
-  border-radius: 7px;
+  border-radius: 24px;
   padding: 13px 20px;
   font-weight: 600;
   font-size: 13px;

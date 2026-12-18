@@ -30,16 +30,50 @@ async function api(path = "", options = {}) {
     );
   return result;
 }
+function AngelWings({ className = "" }) {
+  const wing =
+    "M54 33C40 12 20 9 5 17c4 7 9 12 19 14-10-2-14-1-16 3 6 6 14 10 23 10-8 0-11 3-11 7 16 7 27-1 34-18Z";
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 120 62"
+      fill="none"
+      aria-hidden="true"
+    >
+      <ellipse
+        cx="60"
+        cy="8"
+        rx="13"
+        ry="4"
+        stroke="currentColor"
+        strokeWidth="1.7"
+      />
+      <g
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d={wing} fill="currentColor" fillOpacity=".1" />
+        <path
+          d={wing}
+          transform="translate(120 0) scale(-1 1)"
+          fill="currentColor"
+          fillOpacity=".1"
+        />
+        <path d="M13 20c14 2 27 9 37 15M14 35c14 0 25 3 34 3M107 20C93 22 80 29 70 35M106 35c-14 0-25 3-34 3" />
+      </g>
+    </svg>
+  );
+}
 function Shell() {
   return (
     <>
       <aside>
         <Link className="brand" to="/">
-          <span className="brand-star" aria-hidden="true">
-            ✦
-          </span>
+          <AngelWings className="brand-angel" />
           <span>
-            blonde club<small>ТВОЯ ПОЛКА КРАСОТЫ</small>
+            blonde club<small>ANGEL EDITION</small>
           </span>
         </Link>
         <nav>
@@ -47,14 +81,14 @@ function Shell() {
           <Link to="/products/new">＋ &nbsp; Добавить товар</Link>
         </nav>
         <div className="aside-bottom">
-          Светлые волосы. Нежный уход.
+          Нежность в каждой мелочи.
           <br />
           Проект Николь и Дарьи
         </div>
       </aside>
       <main>
         <header>
-          <span>BLONDE CLUB / Управление ассортиментом</span>
+          <span>BLONDE CLUB / angel edition</span>
           <span className="avatar" title="Николь Корбут и Дарья Иванова">
             НК · ДИ
           </span>
@@ -197,23 +231,27 @@ function List() {
     <section>
       <div className="beauty-hero">
         <div className="hero-copy">
-          <p className="eyebrow">BLONDE CARE COLLECTION</p>
+          <span className="angel-label">the angel collection</span>
+          <p className="eyebrow">ANGEL CARE COLLECTION</p>
           <h1>
             На светлой
             <br />
             стороне красоты<span>✧</span>
           </h1>
           <p>
-            Уход, аксессуары и маленькие радости блонда — на одной красивой
-            полке.
+            Ангельски нежный уход и маленькие земные радости — на твоей
+            бьюти-полке.
           </p>
           <div className="hero-tags">
-            <span>Очищение</span>
-            <span>Тонирование</span>
-            <span>Бережный уход</span>
+            <span>Нежность</span>
+            <span>Лёгкость</span>
+            <span>Сияние</span>
           </div>
         </div>
         <div className="beauty-still-life" aria-hidden="true">
+          <AngelWings className="hero-wings" />
+          <span className="angel-cloud cloud-left" />
+          <span className="angel-cloud cloud-right" />
           <span className="sparkle one">✦</span>
           <span className="sparkle two">✧</span>
           <div className="beauty-bottle tiffany">
@@ -526,11 +564,11 @@ function Form() {
           )}
         </form>
         <article className="hint">
-          <span>✧</span>
+          <AngelWings className="hint-wings" />
           <h2>
-            Ещё одна баночка
+            Пополнение
             <br />
-            для красивого блонда
+            ангельской полки
           </h2>
           <p>
             Цена указывается за одну единицу товара. Остаток можно изменить в
