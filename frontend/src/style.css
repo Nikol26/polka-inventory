@@ -3,8 +3,8 @@
     Segoe UI,
     Arial,
     sans-serif;
-  color: #492a43;
-  background: radial-gradient(ellipse at top right, #f8e9ff 0, #fff7fb 55%);
+  color: #203f3c;
+  background: radial-gradient(ellipse at top right, #e0f6f1 0, #f8fcfa 55%);
   font-synthesis: none;
 }
 * {
@@ -37,8 +37,8 @@ button:disabled {
 }
 aside {
   width: 242px;
-  background: #633652;
-  color: #f7e5f1;
+  background: #81d8d0;
+  color: #173e3a;
   position: fixed;
   inset: 0 auto 0 0;
   padding: 36px 22px;
@@ -51,7 +51,7 @@ aside {
   align-items: center;
   font-size: 24px;
   font-weight: 700;
-  color: white;
+  color: #173e3a;
 }
 .brand-star {
   color: #f5d69c;
@@ -66,9 +66,9 @@ aside {
   min-height: 300px;
   margin-bottom: 38px;
   padding: 34px 38px;
-  border: 1px solid #eddaee;
+  border: 1px solid #cce8e2;
   border-radius: 22px;
-  background: linear-gradient(115deg, #f8e4ef, #f3e7fb 60%, #fff5df);
+  background: linear-gradient(115deg, #d5f1eb, #e8f7f2 60%, #fffaf0);
 }
 .hero-copy {
   position: relative;
@@ -82,13 +82,13 @@ aside {
   letter-spacing: -1.5px;
 }
 .hero-copy h1 span {
-  color: #a56993;
+  color: #458d83;
   margin-left: 12px;
   font-size: 33px;
 }
 .hero-copy > p:not(.eyebrow) {
   max-width: 310px;
-  color: #795871;
+  color: #476f67;
   font-size: 13px;
   line-height: 1.7;
 }
@@ -99,11 +99,11 @@ aside {
   margin-top: 21px;
 }
 .hero-tags span {
-  border: 1px solid #dbbfd6;
+  border: 1px solid #afd9d0;
   border-radius: 20px;
   padding: 6px 10px;
   font-size: 10px;
-  color: #74516c;
+  color: #35685f;
   background: #ffffff55;
 }
 .beauty-still-life {
@@ -119,7 +119,7 @@ aside {
   right: 0;
   height: 24px;
   border-radius: 50%;
-  background: #ad7da52b;
+  background: #4d988b2b;
   filter: blur(7px);
 }
 .beauty-bottle {
@@ -135,8 +135,8 @@ aside {
   border-radius: 23px 23px 15px 15px;
   box-shadow:
     inset 6px 0 15px #ffffff80,
-    inset -5px 0 10px #85578b1c;
-  color: #654e76;
+    inset -5px 0 10px #337b701c;
+  color: #225e55;
   z-index: 2;
 }
 .beauty-bottle i {
@@ -145,7 +145,7 @@ aside {
   width: 54px;
   height: 30px;
   border-radius: 5px 5px 0 0;
-  background: #8d709f;
+  background: #4b9e91;
   box-shadow: inset 4px 0 8px #ffffff33;
 }
 .beauty-bottle b,
@@ -164,21 +164,21 @@ aside {
   font-size: 8px;
   opacity: 0.7;
 }
-.beauty-bottle.lavender {
+.beauty-bottle.tiffany {
   left: 11%;
   transform: rotate(-8deg);
-  background: linear-gradient(90deg, #dac4ed, #e6d4f4, #cbb0e0);
+  background: linear-gradient(90deg, #8bd9cd, #b9eee2, #70c6ba);
 }
 .beauty-bottle.cream {
   left: 47%;
   width: 91px;
   height: 165px;
   transform: rotate(9deg);
-  background: linear-gradient(90deg, #f7e6bd, #fff5d8, #eeddba);
-  color: #967452;
+  background: linear-gradient(90deg, #eeeae0, #fffdf5, #e5e0d3);
+  color: #6c7464;
 }
 .beauty-bottle.cream i {
-  background: #b39374;
+  background: #8ba69a;
 }
 .beauty-jar {
   position: absolute;
@@ -186,15 +186,15 @@ aside {
   left: 26%;
   width: 110px;
   height: 70px;
-  border-top: 13px solid #b7749c;
+  border-top: 13px solid #4d9d90;
   border-radius: 12px;
-  background: linear-gradient(90deg, #ebbad3, #f6d5e6, #e5adc8);
-  color: #8c4c73;
+  background: linear-gradient(90deg, #a5e0d2, #d2f3e7, #8ecfbe);
+  color: #2f6d60;
   display: grid;
   place-content: center;
   text-align: center;
   z-index: 3;
-  box-shadow: 0 5px 15px #8f547426;
+  box-shadow: 0 5px 15px #3f867726;
 }
 .beauty-jar b {
   font-size: 19px;
@@ -217,7 +217,7 @@ aside {
   left: 0;
   bottom: 20%;
   font-size: 23px;
-  color: #ab7398;
+  color: #559d8e;
 }
 .catalog-heading {
   font-size: 29px;
@@ -235,7 +235,7 @@ aside {
     grid-template-columns: 1.2fr 1fr;
     gap: 0;
   }
-  .beauty-bottle.lavender {
+  .beauty-bottle.tiffany {
     left: 4%;
   }
   .beauty-bottle.cream {
@@ -263,7 +263,7 @@ aside {
   font-size: 8px;
   letter-spacing: 1.5px;
   margin-top: 3px;
-  color: #ead0e7;
+  color: #295d56;
 }
 nav {
   margin-top: 60px;
@@ -275,30 +275,30 @@ nav a {
   border-radius: 8px;
 }
 nav a:hover {
-  background: #81506f;
+  background: #b6e9e1;
 }
 .aside-bottom {
   margin-top: auto;
   font-size: 11px;
   line-height: 1.8;
-  color: #ead0e7;
+  color: #295d56;
 }
 main {
   margin-left: 242px;
 }
 header {
   height: 88px;
-  border-bottom: 1px solid #efdae9;
+  border-bottom: 1px solid #d7e9e2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   padding: 0 48px;
   font-size: 13px;
-  color: #796377;
+  color: #526f66;
 }
 .avatar {
-  background: #f3d9eb;
-  color: #7c3c6b;
+  background: #d4eee5;
+  color: #2e6c5f;
   border-radius: 50%;
   min-width: 36px;
   padding: 0 12px;
@@ -321,7 +321,7 @@ section {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 2px;
-  color: #8c6586;
+  color: #4e7a6c;
 }
 h1 {
   font-size: 38px;
@@ -332,7 +332,7 @@ h2 {
   font-size: 21px;
 }
 .muted {
-  color: #796377;
+  color: #526f66;
   font-size: 14px;
 }
 .primary,
@@ -346,14 +346,14 @@ h2 {
   font-size: 13px;
 }
 .primary {
-  background: #9a3e72;
-  color: white;
+  background: #81d8d0;
+  color: #173e3a;
 }
 .primary:hover {
-  background: #7d2c5b;
+  background: #69c8bc;
 }
 .secondary {
-  background: #f5eaf7;
+  background: #e8f3ed;
 }
 .danger {
   background: #b13c63;
@@ -368,13 +368,13 @@ h2 {
 .stats article {
   padding: 23px;
   background: #fff;
-  border: 1px solid #efdae9;
+  border: 1px solid #d7e9e2;
   border-radius: 10px;
 }
 .stats span,
 .stats small {
   display: block;
-  color: #796377;
+  color: #526f66;
   font-size: 12px;
 }
 .stats strong {
@@ -385,7 +385,7 @@ h2 {
 }
 .card {
   background: white;
-  border: 1px solid #efdae9;
+  border: 1px solid #d7e9e2;
   border-radius: 10px;
   overflow: hidden;
 }
@@ -404,11 +404,11 @@ h2 {
 }
 input,
 select {
-  border: 1px solid #e6cee1;
-  background: #fffbfd;
+  border: 1px solid #cbded4;
+  background: #fbfefb;
   border-radius: 6px;
   padding: 12px;
-  color: #58364f;
+  color: #355b50;
   min-width: 0;
 }
 table {
@@ -420,13 +420,13 @@ th {
   font-size: 10px;
   letter-spacing: 0.7px;
   text-transform: uppercase;
-  color: #86657e;
-  background: #fff5fb;
+  color: #5d7c6f;
+  background: #f1f8f2;
   padding: 17px 20px;
 }
 td {
   padding: 23px 20px;
-  border-top: 1px solid #f3e5ef;
+  border-top: 1px solid #e7f0e9;
   font-size: 13px;
 }
 td b {
@@ -435,21 +435,21 @@ td b {
 td small {
   display: block;
   font-size: 10px;
-  color: #8d6e87;
+  color: #668678;
   margin-top: 5px;
 }
 .product-icon {
   float: left;
-  background: #f4e7f7;
+  background: #e4f5ed;
   padding: 10px;
-  color: #996494;
+  color: #438875;
   border-radius: 7px;
   margin-right: 12px;
 }
 .badge {
   display: inline-block;
-  background: #f0e5ff;
-  color: #69438c;
+  background: #dff4e8;
+  color: #2e7158;
   border-radius: 20px;
   padding: 6px 10px;
   font-size: 10px;
@@ -464,7 +464,7 @@ td small {
   font-weight: 600;
 }
 .edit {
-  color: #8a427b;
+  color: #276f5e;
 }
 .delete {
   background: none;
@@ -474,22 +474,22 @@ td small {
   font-size: 12px;
 }
 footer {
-  border-top: 1px solid #f3e5ef;
+  border-top: 1px solid #e7f0e9;
   padding: 16px 22px;
   font-size: 11px;
-  color: #83667b;
+  color: #5c7d6e;
 }
 .empty {
   padding: 70px 20px;
   text-align: center;
-  color: #82617b;
+  color: #5b7c6d;
 }
 .empty h2 {
-  color: #693c60;
+  color: #315e4d;
 }
 .empty-icon {
   font-size: 42px;
-  color: #b981a7;
+  color: #71ac96;
 }
 .empty p {
   font-size: 14px;
@@ -514,7 +514,7 @@ footer {
 .back {
   display: block;
   font-size: 13px;
-  color: #8c6586;
+  color: #4e7a6c;
   margin-bottom: 35px;
 }
 .form-layout {
@@ -549,23 +549,23 @@ label input {
   margin-top: 20px;
 }
 .actions > button:not(.primary):not(.danger) {
-  border: 1px solid #e6cee1;
+  border: 1px solid #cbded4;
   background: white;
   border-radius: 6px;
   padding: 12px 18px;
 }
 .hint {
   padding: 30px;
-  background: #f0e7fb;
+  background: #e4f2e7;
   border-radius: 10px;
-  color: #7b6085;
+  color: #527660;
   line-height: 1.6;
 }
 .hint > span {
   font-size: 50px;
 }
 .hint h2 {
-  color: #714d7d;
+  color: #3b6b50;
 }
 .hint p {
   font-size: 13px;
@@ -573,7 +573,7 @@ label input {
 .overlay {
   position: fixed;
   inset: 0;
-  background: #4b214866;
+  background: #183f3466;
   display: grid;
   place-items: center;
   padding: 20px;
@@ -583,11 +583,11 @@ label input {
   background: white;
   border-radius: 12px;
   padding: 30px;
-  box-shadow: 0 20px 70px #4b214822;
+  box-shadow: 0 20px 70px #183f3422;
 }
 .dialog p {
   line-height: 1.7;
-  color: #796377;
+  color: #526f66;
   font-size: 14px;
 }
 @media (max-width: 1000px) {

@@ -216,7 +216,7 @@ function List() {
         <div className="beauty-still-life" aria-hidden="true">
           <span className="sparkle one">✦</span>
           <span className="sparkle two">✧</span>
-          <div className="beauty-bottle lavender">
+          <div className="beauty-bottle tiffany">
             <i />
             <b>BC</b>
             <span>
