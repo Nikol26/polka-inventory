@@ -81,6 +81,17 @@ def test_malformed_json_does_not_write(client):
     assert client.get('/api/products').json() == []
 
 
+def test_demo_is_repeatable_and_keeps_existing_products(tmp_path):
+    from demo import DEMO_PRODUCTS, load_demo
+    from storage import ProductRepository
+    repository = ProductRepository(tmp_path / 'demo.sqlite3')
+    own_product = repository.create('My existing product', 99, 123)
+    assert load_demo(repository) == len(DEMO_PRODUCTS)
+    assert load_demo(repository) == 0
+    assert repository.get(own_product['id']) == own_product
+    assert len(repository.list()) == len(DEMO_PRODUCTS) + 1
+
+
 def test_unexpected_error_does_not_expose_database_details(tmp_path, monkeypatch):
     from storage import ProductRepository
     def broken_list(_self):

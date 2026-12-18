@@ -49,9 +49,214 @@ aside {
   display: flex;
   gap: 12px;
   align-items: center;
-  font-size: 32px;
+  font-size: 24px;
   font-weight: 700;
   color: white;
+}
+.brand-star {
+  color: #f5d69c;
+  font-size: 33px;
+}
+.beauty-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  overflow: hidden;
+  min-height: 300px;
+  margin-bottom: 38px;
+  padding: 34px 38px;
+  border: 1px solid #eddaee;
+  border-radius: 22px;
+  background: linear-gradient(115deg, #f8e4ef, #f3e7fb 60%, #fff5df);
+}
+.hero-copy {
+  position: relative;
+  z-index: 1;
+}
+.hero-copy h1 {
+  font-family: Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.12;
+  letter-spacing: -1.5px;
+}
+.hero-copy h1 span {
+  color: #a56993;
+  margin-left: 12px;
+  font-size: 33px;
+}
+.hero-copy > p:not(.eyebrow) {
+  max-width: 310px;
+  color: #795871;
+  font-size: 13px;
+  line-height: 1.7;
+}
+.hero-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 21px;
+}
+.hero-tags span {
+  border: 1px solid #dbbfd6;
+  border-radius: 20px;
+  padding: 6px 10px;
+  font-size: 10px;
+  color: #74516c;
+  background: #ffffff55;
+}
+.beauty-still-life {
+  position: relative;
+  min-height: 240px;
+  align-self: end;
+}
+.beauty-still-life::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 3%;
+  right: 0;
+  height: 24px;
+  border-radius: 50%;
+  background: #ad7da52b;
+  filter: blur(7px);
+}
+.beauty-bottle {
+  position: absolute;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 17px;
+  width: 105px;
+  height: 200px;
+  border-radius: 23px 23px 15px 15px;
+  box-shadow:
+    inset 6px 0 15px #ffffff80,
+    inset -5px 0 10px #85578b1c;
+  color: #654e76;
+  z-index: 2;
+}
+.beauty-bottle i {
+  position: absolute;
+  top: -25px;
+  width: 54px;
+  height: 30px;
+  border-radius: 5px 5px 0 0;
+  background: #8d709f;
+  box-shadow: inset 4px 0 8px #ffffff33;
+}
+.beauty-bottle b,
+.beauty-jar b {
+  font-family: Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+.beauty-bottle span {
+  font-size: 9px;
+  text-align: center;
+  line-height: 1.7;
+  letter-spacing: 1px;
+}
+.beauty-bottle small {
+  font-size: 8px;
+  opacity: 0.7;
+}
+.beauty-bottle.lavender {
+  left: 11%;
+  transform: rotate(-8deg);
+  background: linear-gradient(90deg, #dac4ed, #e6d4f4, #cbb0e0);
+}
+.beauty-bottle.cream {
+  left: 47%;
+  width: 91px;
+  height: 165px;
+  transform: rotate(9deg);
+  background: linear-gradient(90deg, #f7e6bd, #fff5d8, #eeddba);
+  color: #967452;
+}
+.beauty-bottle.cream i {
+  background: #b39374;
+}
+.beauty-jar {
+  position: absolute;
+  bottom: -6px;
+  left: 26%;
+  width: 110px;
+  height: 70px;
+  border-top: 13px solid #b7749c;
+  border-radius: 12px;
+  background: linear-gradient(90deg, #ebbad3, #f6d5e6, #e5adc8);
+  color: #8c4c73;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  z-index: 3;
+  box-shadow: 0 5px 15px #8f547426;
+}
+.beauty-jar b {
+  font-size: 19px;
+}
+.beauty-jar span {
+  font-size: 7px;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+.sparkle {
+  position: absolute;
+  color: #b28a60;
+  font-size: 29px;
+}
+.sparkle.one {
+  top: 0;
+  right: 5%;
+}
+.sparkle.two {
+  left: 0;
+  bottom: 20%;
+  font-size: 23px;
+  color: #ab7398;
+}
+.catalog-heading {
+  font-size: 29px;
+  margin: 4px 0 10px;
+  letter-spacing: -0.5px;
+}
+.product-icon svg {
+  display: block;
+  width: 25px;
+  height: 31px;
+}
+@media (max-width: 1100px) {
+  .beauty-hero {
+    padding: 28px;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 0;
+  }
+  .beauty-bottle.lavender {
+    left: 4%;
+  }
+  .beauty-bottle.cream {
+    left: 48%;
+  }
+}
+@media (max-width: 800px) {
+  .beauty-hero {
+    grid-template-columns: 1fr;
+  }
+  .hero-copy > p:not(.eyebrow) {
+    max-width: 100%;
+  }
+  .beauty-still-life {
+    width: 270px;
+    margin: 24px auto 0;
+    min-height: 235px;
+  }
+  .hero-copy h1 {
+    font-size: 39px;
+  }
 }
 .brand small {
   display: block;

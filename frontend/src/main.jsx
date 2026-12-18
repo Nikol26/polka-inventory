@@ -35,25 +35,29 @@ function Shell() {
     <>
       <aside>
         <Link className="brand" to="/">
-          ▧{" "}
+          <span className="brand-star" aria-hidden="true">
+            ✦
+          </span>
           <span>
-            полка<small>ТОВАРЫ ПОД КОНТРОЛЕМ</small>
+            blonde club<small>ТВОЯ ПОЛКА КРАСОТЫ</small>
           </span>
         </Link>
         <nav>
-          <Link to="/">▦ &nbsp; Товары</Link>
+          <Link to="/">✧ &nbsp; Бьюти-каталог</Link>
           <Link to="/products/new">＋ &nbsp; Добавить товар</Link>
         </nav>
         <div className="aside-bottom">
-          Учебный проект
+          Светлые волосы. Нежный уход.
           <br />
-          Технологии программирования
+          Проект Николь и Дарьи
         </div>
       </aside>
       <main>
         <header>
-          <span>Рабочее пространство / Склад</span>
-          <span className="avatar" title="Николь Корбут и Дарья Иванова">НК · ДИ</span>
+          <span>BLONDE CLUB / Управление ассортиментом</span>
+          <span className="avatar" title="Николь Корбут и Дарья Иванова">
+            НК · ДИ
+          </span>
         </header>
         <Routes>
           <Route path="/" element={<List />} />
@@ -71,6 +75,81 @@ function Shell() {
         </Routes>
       </main>
     </>
+  );
+}
+function BeautyIcon({ name = "" }) {
+  if (/бант|резинк|заколк|крабик|ободок/i.test(name))
+    return (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path
+          d="M18 18C7 3 2 11 8 25l10-3m4-4C33 3 38 11 32 25l-10-3M18 21l-6 13 8-4 8 4-6-13"
+          fill="currentColor"
+          opacity=".17"
+        />
+        <path
+          d="M18 18C7 3 2 11 8 25l10-3m4-4C33 3 38 11 32 25l-10-3M18 21l-6 13 8-4 8 4-6-13"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <rect x="17" y="16" width="6" height="8" rx="2" fill="currentColor" />
+      </svg>
+    );
+  if (/маска|скраб|крем/i.test(name))
+    return (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <rect
+          x="6"
+          y="14"
+          width="28"
+          height="19"
+          rx="5"
+          fill="currentColor"
+          opacity=".14"
+        />
+        <path
+          d="M6 17h28v12a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4zM7 10h26v7H7z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+        <path d="m20 21 1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="currentColor" />
+      </svg>
+    );
+  if (
+    /кружка|ежедневник|стикер|набор|косметичка|зеркальце|наволочк|полотенце/i.test(
+      name,
+    )
+  )
+    return (
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M8 15h24v19H8z" fill="currentColor" opacity=".14" />
+        <path
+          d="M8 15h24v19H8zM6 10h28v7H6zM20 10v24M20 10c-12 0-11-9-5-7 3 1 5 7 5 7Zm0 0c12 0 11-9 5-7-3 1-5 7-5 7Z"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  return (
+    <svg viewBox="0 0 32 40" fill="none" aria-hidden="true">
+      <path
+        d="M11 3h10v7H11zM8 13h16v23H8z"
+        fill="currentColor"
+        opacity=".15"
+      />
+      <path
+        d="M11 3h10v7H11zM11 10l-3 3v23h16V13l-3-3M8 23h16"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinejoin="round"
+      />
+      <path
+        d="m16 16 .8 2.2L19 19l-2.2.8L16 22l-.8-2.2L13 19l2.2-.8z"
+        fill="currentColor"
+      />
+    </svg>
   );
 }
 function List() {
@@ -116,11 +195,60 @@ function List() {
   }
   return (
     <section>
+      <div className="beauty-hero">
+        <div className="hero-copy">
+          <p className="eyebrow">BLONDE CARE COLLECTION</p>
+          <h1>
+            На светлой
+            <br />
+            стороне красоты<span>✧</span>
+          </h1>
+          <p>
+            Уход, аксессуары и маленькие радости блонда — на одной красивой
+            полке.
+          </p>
+          <div className="hero-tags">
+            <span>Очищение</span>
+            <span>Тонирование</span>
+            <span>Бережный уход</span>
+          </div>
+        </div>
+        <div className="beauty-still-life" aria-hidden="true">
+          <span className="sparkle one">✦</span>
+          <span className="sparkle two">✧</span>
+          <div className="beauty-bottle lavender">
+            <i />
+            <b>BC</b>
+            <span>
+              BLONDE
+              <br />
+              SHAMPOO
+            </span>
+            <small>250 ml</small>
+          </div>
+          <div className="beauty-bottle cream">
+            <i />
+            <b>BC</b>
+            <span>
+              SILK
+              <br />
+              CONDITIONER
+            </span>
+            <small>200 ml</small>
+          </div>
+          <div className="beauty-jar">
+            <b>BC</b>
+            <span>SOFT MASK</span>
+          </div>
+        </div>
+      </div>
       <div className="title">
         <div>
-          <p className="eyebrow">ВАШ СКЛАД</p>
-          <h1>Товары</h1>
-          <p className="muted">Всё, что есть на полках, — в одном месте.</p>
+          <p className="eyebrow">ТВОЯ BEAUTY-ПОЛКА</p>
+          <h2 className="catalog-heading">Каталог ухода</h2>
+          <p className="muted">
+            Для красивых волос, хорошего настроения и больших планов.
+          </p>
         </div>
         <Link className="primary" to="/products/new">
           ＋ Добавить товар
@@ -128,7 +256,7 @@ function List() {
       </div>
       <div className="stats">
         <article>
-          <span>Наименований</span>
+          <span>Товаров в каталоге</span>
           <strong>{items.length}</strong>
           <small>в каталоге</small>
         </article>
@@ -173,14 +301,14 @@ function List() {
           <div className="empty">Загружаем товары…</div>
         ) : shown.length === 0 ? (
           <div className="empty">
-            <div className="empty-icon">▧</div>
+            <div className="empty-icon">✧</div>
             <h2>
               {items.length ? "Ничего не найдено" : "На полках пока пусто"}
             </h2>
             <p>
               {items.length
                 ? "Измените поиск или фильтр."
-                : "Добавьте первый товар — он сохранится в базе."}
+                : "Добавьте первый шампунь, маску или аксессуар для волос."}
             </p>
             {!items.length && (
               <Link to="/products/new" className="primary">
@@ -204,7 +332,9 @@ function List() {
                 {shown.map((p) => (
                   <tr key={p.id}>
                     <td>
-                      <span className="product-icon">▧</span>
+                      <span className="product-icon">
+                        <BeautyIcon name={p.name} />
+                      </span>
                       <b>{p.name}</b>
                       <small className="product-id">
                         ID {String(p.id).padStart(4, "0")}
@@ -233,7 +363,7 @@ function List() {
             </table>
           </div>
         )}
-        <footer>Данные хранятся в SQL-базе на сервере</footer>
+        <footer>BLONDE CLUB · У каждой баночки своё место</footer>
       </div>
       {pending && (
         <div className="overlay">
@@ -326,7 +456,7 @@ function Form() {
       <Link className="back" to="/">
         ← К списку товаров
       </Link>
-      <p className="eyebrow">КАТАЛОГ</p>
+      <p className="eyebrow">BLONDE CLUB · КАТАЛОГ УХОДА</p>
       <h1>{id ? "Редактирование товара" : "Новый товар"}</h1>
       <p className="muted">Укажите название, цену и доступное количество.</p>
       <div className="form-layout">
@@ -348,7 +478,7 @@ function Form() {
                   maxLength={120}
                   value={form.name}
                   onChange={change}
-                  placeholder="Например, ежедневник А5"
+                  placeholder="Например, фиолетовый шампунь"
                 />
               </label>
               <div className="form-row">
@@ -396,10 +526,11 @@ function Form() {
           )}
         </form>
         <article className="hint">
-          <span>▧</span>
+          <span>✧</span>
           <h2>
-            Порядок начинается
-            <br />с одной полки
+            Ещё одна баночка
+            <br />
+            для красивого блонда
           </h2>
           <p>
             Цена указывается за одну единицу товара. Остаток можно изменить в

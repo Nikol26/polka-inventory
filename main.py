@@ -40,7 +40,7 @@ def create_app(database=None):
     repository = ProductRepository(
         database or os.getenv("INVENTORY_DB", str(ROOT / "data" / "inventory.sqlite3"))
     )
-    app = FastAPI(title="Полка — управление товарами", version="1.0.0")
+    app = FastAPI(title="BLONDE CLUB — управление товарами", version="1.0.0")
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(_request, error):
@@ -103,5 +103,5 @@ def create_app(database=None):
 
 
 if __name__ == "__main__":
-    print("Откройте http://127.0.0.1:8090 — Полка", flush=True)
+    print("Откройте http://127.0.0.1:8090 — BLONDE CLUB", flush=True)
     uvicorn.run(create_app(), host="127.0.0.1", port=8090)
