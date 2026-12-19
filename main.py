@@ -1,5 +1,6 @@
 """Run в PyCharm: FastAPI отдаёт React-интерфейс и API товаров."""
 from pathlib import Path
+from contextlib import asynccontextmanager
 from decimal import Decimal
 import logging
 import os
@@ -40,7 +41,14 @@ def create_app(database=None):
     repository = ProductRepository(
         database or os.getenv("INVENTORY_DB", str(ROOT / "data" / "inventory.sqlite3"))
     )
-    app = FastAPI(title="BLONDE CLUB — управление товарами", version="1.0.0")
+    @asynccontextmanager
+    async def lifespan(_app):
+        try:
+            yield
+        finally:
+            repository.close()
+
+    app = FastAPI(title="BLONDE CLUB — управление товарами", version="1.1.0", lifespan=lifespan)
 
     @app.exception_handler(StarletteHTTPException)
     async def http_error(_request, error):

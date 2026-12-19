@@ -29,6 +29,51 @@ def test_full_crud_and_sql_persistence(tmp_path):
         assert restarted.get('/api/products').json() == []
 
 
+def test_sqlalchemy_keeps_existing_database_and_ids(tmp_path):
+    """Обновление должно работать с БД старой sqlite3-версии без потери записей."""
+    file = tmp_path / 'old.sqlite3'
+    with sqlite3.connect(file) as db:
+        db.execute("""CREATE TABLE products (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            name TEXT NOT NULL CHECK(length(trim(name)) BETWEEN 1 AND 120),
+            quantity INTEGER NOT NULL CHECK(quantity >= 0),
+            price_kopecks INTEGER NOT NULL CHECK(price_kopecks >= 0),
+            updated_at TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%fZ','now'))
+        )""")
+        db.execute("INSERT INTO products(id,name,quantity,price_kopecks,updated_at) VALUES(?,?,?,?,?)",
+                   (42, 'Старый товар', 7, 19990, '2026-12-01T10:00:00.000Z'))
+    with TestClient(create_app(file)) as client:
+        old = client.get('/api/products/42').json()
+        assert old == {'id': 42, 'name': 'Старый товар', 'quantity': 7,
+                       'price': '199.90', 'updatedAt': '2026-12-01T10:00:00.000Z'}
+        updated = client.put('/api/products/42', json={'name':'Обновлённый', 'quantity':8, 'price':'0.01'})
+        assert updated.status_code == 200
+        assert updated.json()['id'] == 42
+        assert updated.json()['updatedAt'] != old['updatedAt']
+        created = client.post('/api/products', json={'name':'Новый', 'quantity':1, 'price':'2.00'})
+        assert created.status_code == 201 and created.json()['id'] > 42
+        assert len(client.get('/api/products').json()) == 2
+        assert client.delete('/api/products/42').status_code == 204
+
+
+def test_sqlalchemy_rolls_back_failed_write_and_allows_next_operation(tmp_path):
+    from sqlalchemy.exc import IntegrityError
+    from storage import ProductRepository
+    repository = ProductRepository(tmp_path / 'rollback.sqlite3')
+    try:
+        original = repository.create('Товар', 3, 100)
+        with pytest.raises(IntegrityError):
+            repository.update(original['id'], 'Неверный', -1, 200)
+        assert repository.get(original['id']) == original
+        with pytest.raises(IntegrityError):
+            repository.create('Неверный', 1, -1)
+        assert repository.list() == [original]
+        valid = repository.create('Следующий', 1, 1)
+        assert repository.get(valid['id'])['price'] == '0.01'
+    finally:
+        repository.close()
+
+
 @pytest.mark.parametrize('field,value',[('name','  '),('name','x'*121),('quantity',-1),('quantity',True),('quantity',1.5),('price','-1'),('price','1.001'),('price','NaN')])
 def test_validation_does_not_change_data(client,field,value):
     body = {'name':'Товар','quantity':2,'price':'10.00'}

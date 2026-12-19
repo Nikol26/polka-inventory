@@ -9,27 +9,12 @@ import {
   useParams,
 } from "react-router-dom";
 import "./style.css";
+import { api } from "./api.js";
 
 const rub = (value) =>
   new Intl.NumberFormat("ru-RU", { style: "currency", currency: "RUB" }).format(
     value,
   );
-async function api(path = "", options = {}) {
-  const response = await fetch("/api/products" + path, {
-    ...options,
-    headers: { "Content-Type": "application/json" },
-  });
-  const result = response.status === 204 ? null : await response.json();
-  if (!response.ok)
-    throw new Error(
-      result.message +
-        (result.fields
-          ? ": " +
-            result.fields.map((f) => f.field + " — " + f.message).join("; ")
-          : ""),
-    );
-  return result;
-}
 function AngelWings({ className = "" }) {
   const wing =
     "M54 33C40 12 20 9 5 17c4 7 9 12 19 14-10-2-14-1-16 3 6 6 14 10 23 10-8 0-11 3-11 7 16 7 27-1 34-18Z";
@@ -476,11 +461,11 @@ function Form() {
     try {
       await api(id ? "/" + id : "", {
         method: id ? "PUT" : "POST",
-        body: JSON.stringify({
+        data: {
           name: form.name,
           quantity: Number(form.quantity),
           price: form.price,
-        }),
+        },
       });
       navigate("/");
     } catch (e) {
